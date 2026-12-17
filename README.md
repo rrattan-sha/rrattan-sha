@@ -1,6 +1,6 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rrattan-sha/rrattan-sha/output/portrait.svg" width="49%" alt="Dithered terminal-style portrait of Ram"/>
-  <img src="https://raw.githubusercontent.com/rrattan-sha/rrattan-sha/output/neofetch.svg" width="49%" alt="neofetch card: Full Stack Software Engineer working with Laravel, Node.js, FastAPI, Django, React, TypeScript, Angular, Flutter, MySQL, MongoDB and AI tooling"/>
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rrattan-sha/rrattan-sha/output/portrait-light.svg"/><img src="https://raw.githubusercontent.com/rrattan-sha/rrattan-sha/output/portrait.svg" width="49%" alt="Dithered terminal-style portrait of Ram"/></picture>
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rrattan-sha/rrattan-sha/output/neofetch-light.svg"/><img src="https://raw.githubusercontent.com/rrattan-sha/rrattan-sha/output/neofetch.svg" width="49%" alt="neofetch card: Full Stack Software Engineer working with Laravel, Node.js, FastAPI, Django, React, TypeScript, Angular, Flutter, MySQL, MongoDB and AI tooling"/></picture>
 </p>
 
 <h3 align="center">Full Stack Software Engineer</h3>
@@ -46,5 +46,5 @@ By day I build CRM and sales platforms end to end: Laravel and Node.js services,
 ## Stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=php,laravel,nodejs,python,fastapi,django,ts,js,react,angular,flutter,dart,mysql,mongodb,tensorflow,opencv,docker,git&perline=9" alt="PHP, Laravel, Node.js, Python, FastAPI, Django, TypeScript, JavaScript, React, Angular, Flutter, Dart, MySQL, MongoDB, TensorFlow, OpenCV, Docker, Git"/>
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?theme=light&i=php,laravel,nodejs,python,fastapi,django,ts,js,react,angular,flutter,dart,mysql,mongodb,tensorflow,opencv,docker,git&perline=9"/><img src="https://skillicons.dev/icons?i=php,laravel,nodejs,python,fastapi,django,ts,js,react,angular,flutter,dart,mysql,mongodb,tensorflow,opencv,docker,git&perline=9" alt="PHP, Laravel, Node.js, Python, FastAPI, Django, TypeScript, JavaScript, React, Angular, Flutter, Dart, MySQL, MongoDB, TensorFlow, OpenCV, Docker, Git"/></picture>
 </p>
