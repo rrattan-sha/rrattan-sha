@@ -37,16 +37,16 @@ CARD_W, CARD_H = 420, 460
 
 NEOFETCH = [
     ("Role", "Full Stack Software Engineer"),
-    ("Focus", "Web platforms · Applied AI"),
+    ("Focus", "Multi-tenant SaaS · CRM · Sales"),
     None,
-    ("Backend", "Laravel, Node.js, FastAPI, Django"),
+    ("Backend", "PHP, Laravel, Node.js"),
     ("Frontend", "React, TypeScript, Angular"),
     ("Mobile", "Flutter, Dart"),
-    ("Data", "MySQL, MongoDB, Pandas"),
-    ("AI", "AutoGen agents, DeepFace, OpenCV"),
+    ("Data", "MySQL, MongoDB"),
+    ("Testing", "PHPUnit, Jest, Vitest, Playwright"),
     None,
-    ("Repos", "{repos} public projects"),
-    ("Now", "Building AI-powered web apps"),
+    ("Now", "Shipping across API, web & mobile"),
+    ("Also", "AI agents for dev, review & QA"),
 ]
 
 REVEAL_CSS = """
@@ -145,7 +145,7 @@ def portrait(avatar_url, name):
     return window(f"{USER}@github: ~$ ./portrait.sh", body, extra_defs=tint)
 
 
-def neofetch(login, repos):
+def neofetch(login):
     rows, y, i = [], 66, 0
     head = f"{login}@github"
     rows.append(f'<text x="24" y="{y}" font-size="14" font-weight="700" fill="{ACCENT}">{head}</text>')
@@ -157,7 +157,6 @@ def neofetch(login, repos):
             continue
         y += 24
         k, v = item
-        v = v.format(repos=repos)
         rows.append(f'<text class="r" style="animation-delay:{0.15 + i * 0.07:.2f}s" y="{y}" font-size="12.5">'
                     f'<tspan x="24" fill="{ACCENT}" font-weight="700">{html.escape(k)}</tspan>'
                     f'<tspan x="112" fill="{INK}">{html.escape(v)}</tspan></text>')
@@ -169,16 +168,15 @@ def neofetch(login, repos):
 
 
 def main():
-    data = graphql("""query($login:String!){user(login:$login){login name avatarUrl repositories(privacy:PUBLIC,ownerAffiliations:OWNER){totalCount}
+    data = graphql("""query($login:String!){user(login:$login){login name avatarUrl
       contributionsCollection{contributionCalendar{totalContributions
         weeks{contributionDays{date weekday contributionCount contributionLevel}}}}}}""", login=USER)["user"]
     name = data["name"] or data["login"]
     OUT.mkdir(parents=True, exist_ok=True)
     for theme, suffix in (("dark", ""), ("light", "-light")):
         globals().update(THEMES[theme])
-        (OUT / f"contributions{suffix}.svg").write_text(contributions(data["contributionsCollection"]["contributionCalendar"]), encoding="utf-8")
         (OUT / f"portrait{suffix}.svg").write_text(portrait(data["avatarUrl"], name), encoding="utf-8")
-        (OUT / f"neofetch{suffix}.svg").write_text(neofetch(data["login"], data["repositories"]["totalCount"]), encoding="utf-8")
+        (OUT / f"neofetch{suffix}.svg").write_text(neofetch(data["login"]), encoding="utf-8")
     print("wrote", *sorted(p.name for p in OUT.glob("*.svg")))
 
 
